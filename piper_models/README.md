@@ -1,4 +1,4 @@
-# GHoSt Terminal - Local Read-Aloud Voices (`piper_models`)
+# GHostTHC - Local Read-Aloud Voices (`piper_models`)
 
 Piper TTS `.onnx` + `.onnx.json` voice pairs live in this folder.
 
@@ -6,7 +6,7 @@ Default voices:
 - `silas.onnx` + `silas.onnx.json`
 - `kara.onnx` + `kara.onnx.json`
 
-**You don't need to add anything.** The first time you click the speaker button on a reply, GHoSt Terminal downloads the selected voice (about 63 MB each) from `rhasspy/piper-voices` on Hugging Face and saves it here. After that it works offline.
+**You don't need to add anything.** The first time you click the speaker button on a reply, GHostTHC downloads the selected voice (about 63 MB each) from `rhasspy/piper-voices` on Hugging Face and saves it here. After that it works offline.
 
 Any other Piper `.onnx` voice you drop into this folder automatically appears in the **Read-Aloud Voice** dropdown inside **[ CONFIG ]**.
 

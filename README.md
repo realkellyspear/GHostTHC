@@ -1,40 +1,36 @@
 <p align="center">
-  <img src="assets/ghost_wordmark.png" alt="GHoSt Terminal - GPU Hosted Static Terminal" width="480">
+  <img src="assets/ghostthc_social_preview.png" alt="GHostTHC — Terminal Hardware Console" width="720">
 </p>
 
-# GHoSt Terminal
+# GHostTHC
 
-**By [Wilde Mind Press](https://wildemindpress.com)** · [GHoSt Suite (`ghost.wildemindpress.com`)](https://ghost.wildemindpress.com) · [Latest Windows Release](https://github.com/realkellyspear/ghost-terminal/releases/latest)
+**By [Wilde Mind Press](https://wildemindpress.com)** · [GHost Suite (`ghost.wildemindpress.com`)](https://ghost.wildemindpress.com) · [Latest Windows Release](https://github.com/realkellyspear/GHostTHC/releases/latest)
 
-**GHoSt Terminal** (**G**PU **Ho**sted **St**atic **Terminal**) is a streamlined, fully local GGUF model loader and desktop chat app for Windows. Drop in a GGUF model, check how it fits your GPU, mount it, and chat. No cloud, no accounts, no telemetry.
-
-<p align="center">
-  <img src="assets/terminal-boot-banner.jpg" alt="GHoSt Terminal TrueColor ANSI cyan pixel-art boot banner in Windows PowerShell" width="720">
-</p>
+**GHostTHC** (**T**erminal **H**ardware **C**onsole) is a streamlined, fully local GGUF model loader and desktop chat app for Windows. Drop in a GGUF model, check how it fits your GPU, mount it, and chat. No cloud, no accounts, no telemetry.
 
 ## See It in Action
 
 <p align="center">
   <a href="https://youtu.be/Oe9loRo1_8E">
-    <img src="https://img.youtube.com/vi/Oe9loRo1_8E/maxresdefault.jpg" alt="Watch the GHoSt Terminal demo on YouTube" width="720">
+    <img src="https://img.youtube.com/vi/Oe9loRo1_8E/maxresdefault.jpg" alt="Watch the GHostTHC demo on YouTube" width="720">
   </a>
   <br>
-  <a href="https://youtu.be/Oe9loRo1_8E"><strong>▶ Watch the GHoSt Terminal Demo on YouTube</strong></a>
+  <a href="https://youtu.be/Oe9loRo1_8E"><strong>▶ Watch the GHostTHC Demo on YouTube</strong></a>
 </p>
 
 <p align="center">
-  <img src="assets/terminal-chat.png" alt="GHoSt Terminal chat interface with rendered Markdown and offline LaTeX math" width="48%">
-  <img src="assets/chat_config.png" alt="GHoSt Terminal CONFIG modal with Gemma 4 CHECK FIT VRAM preflight and auto-paired vision mmproj" width="48%">
+  <img src="assets/terminal-chat.png" alt="GHostTHC chat interface with rendered Markdown and offline LaTeX math" width="48%">
+  <img src="assets/chat_config.png" alt="GHostTHC CONFIG modal with Gemma 4 CHECK FIT VRAM preflight and auto-paired vision mmproj" width="48%">
 </p>
 <p align="center">
-  <img src="assets/terminal-settings.png" alt="GHoSt Terminal SETTINGS modal showing five color themes and opt-in live web search" width="48%">
-  <img src="assets/terminal-pdf-chat.png" alt="GHoSt Terminal Paper Light theme with ephemeral PDF attachment card" width="48%">
+  <img src="assets/terminal-settings.png" alt="GHostTHC SETTINGS modal showing five color themes and opt-in live web search" width="48%">
+  <img src="assets/terminal-pdf-chat.png" alt="GHostTHC Paper Light theme with ephemeral PDF attachment card" width="48%">
 </p>
 
 ## Features
 
 - **Desktop Window & Local Loopback API**: Opens in a native desktop window (pywebview + Microsoft Edge WebView2) backed by a local `llama.cpp` / FastAPI server bound strictly to `127.0.0.1` (auto-selects the first open port starting at `5555`, or override with `GHOST_API_PORT`).
-- **Collapsible Sidebar, 5 UI Themes & Custom Icon Packs**: Collapsible left sidebar with live header telemetry (`prefill`, `tok/s`, `ctx %`, `VRAM`), five switchable themes (**GHoSt Cyan**, **Paper Light**, **Phosphor Amber**, **Blood Moon**, and **Stealth Mono**), and customizable PNG icons in `assets/icons/` (defaults to `auto`, using custom icons on GHoSt Cyan and minimalist monochrome line-art SVGs on other themes).
+- **Collapsible Sidebar, 5 UI Themes & Custom Icon Packs**: Collapsible left sidebar with live header telemetry (`prefill`, `tok/s`, `ctx %`, `VRAM`), five switchable themes (**GHost Cyan**, **Paper Light**, **Phosphor Amber**, **Blood Moon**, and **Stealth Mono**), and customizable PNG icons in `assets/icons/` (defaults to `auto`, using custom icons on GHost Cyan and minimalist monochrome line-art SVGs on other themes).
 - **Hardware-Aware VRAM Preflight (`CHECK FIT`) & OOM Recovery**: Inspects GGUF tensor and architecture metadata alongside live `nvidia-smi` VRAM availability (plus resident VRAM crediting when previewing swaps) to pick a safe GPU layer count and KV-cache precision (`F16`, `Q8_0`, `Q5_1`, `Q4_0`, independent K/V, plus optional system-RAM KV offload via `offload_kqv`). Automatically steps down KV precision, Flash Attention, or GPU layers on out-of-memory errors instead of crashing loads. Supports standard transformers, hybrid SSM/DeltaNet architectures (such as Qwen3.5 and Qwen3.6), and Gemma 4 (per-layer KV lists, Sliding Window Attention, and tied-KV global layers).
 - **Shared Multi-Folder Model Scanner & External Mount**: Reads and writes `%USERPROFILE%\.ghost\suite_paths.json` (`model_dirs`) alongside local `./ghost_models` and optional `GHOST_MODELS_DIR` paths so `GHostPCP`, LM Studio caches, and secondary drives share `.gguf` and `*mmproj*.gguf` files with zero copies. Recursively walks nested repos, resolves Windows junctions, symlinks, and `.lnk` shortcuts, deduplicates by canonical path, groups multi-part split GGUFs, and lets you mount standalone external files directly via **[ MOUNT EXTERNAL FILE... ]**.
 - **Built-In Hugging Face GGUF Search & Resumable Downloader**: Inside **[ CONFIG ]**, search Hugging Face GGUF repositories on demand or pick starter presets with HTTP `Range` `.part` resume, automatic multi-part split GGUF fetching (`-00001-of-0000N.gguf`), and 4-byte `GGUF` magic-header validation into your chosen model folder.
@@ -59,9 +55,9 @@ Head-to-head comparison measured on an **NVIDIA GeForce RTX 5060 Ti** (`16 GB` V
 
 **Matched Engine Configuration:** `33 / 33` GPU layers · `F16` KV cache · `8192` context · `512` batch size · Flash Attention `ON` · identical token counts (`207`, `256`, `256`) and output prefixes on both servers.
 
-- **Model Mount / Cold Startup:** `2.68 s` (GHoSt Terminal `POST /v1/load` on an active Python/API process) vs. `35.64 s` (KoboldCpp `v1.125.1` standalone single-EXE cold unpack + startup + model load).
+- **Model Mount / Cold Startup:** `2.68 s` (GHostTHC `POST /v1/load` on an active Python/API process) vs. `35.64 s` (KoboldCpp `v1.125.1` standalone single-EXE cold unpack + startup + model load).
 
-| Prompt (`in` / `out` tokens) | Metric | GHoSt Terminal (`--api-only`) | KoboldCpp `v1.125.1` |
+| Prompt (`in` / `out` tokens) | Metric | GHostTHC (`--api-only`) | KoboldCpp `v1.125.1` |
 | :--- | :--- | ---: | ---: |
 | **Short** (`39` / `207`) | **Client TTFT** *(time to first token)* | **0.061 s** | 0.435 s |
 | | **Decode Speed** | **60.0 tok/s** | 50.1 tok/s |
@@ -76,7 +72,7 @@ Head-to-head comparison measured on an **NVIDIA GeForce RTX 5060 Ti** (`16 GB` V
 | | **Total Wall Time** | **4.823 s** | 5.938 s |
 | | **Peak VRAM** *(Total / Delta)* | 7,302 MiB *(+6,431 MiB)* | **7,171 MiB *(+6,305 MiB)*** |
 
-*(KoboldCpp `v1.125.1` ran via `--skiplauncher --usecublas --contextsize 8192 --gpulayers 33 --quantkv f16 --batchsize 512 --jinjathink false`; decode speeds reflect GHoSt Terminal's `ghost_meta.tok_per_sec` and KoboldCpp's `/api/extra/perf` `last_eval_speed`.)*
+*(KoboldCpp `v1.125.1` ran via `--skiplauncher --usecublas --contextsize 8192 --gpulayers 33 --quantkv f16 --batchsize 512 --jinjathink false`; decode speeds reflect GHostTHC's `ghost_meta.tok_per_sec` and KoboldCpp's `/api/extra/perf` `last_eval_speed`.)*
 
 ---
 
@@ -84,9 +80,9 @@ Head-to-head comparison measured on an **NVIDIA GeForce RTX 5060 Ti** (`16 GB` V
 
 ### Option A: Download the Standalone Windows Release (Recommended)
 
-1. Download and extract **`GHoSt-Terminal-v1.2.0-win64.zip`** from Releases.
+1. Download and extract **`GHostTHC-v1.2.0-win64.zip`** from Releases.
 2. Copy one or more `.gguf` model files into the extracted `ghost_models/` folder.
-3. Double-click **`GHoSt-Terminal.exe`**.
+3. Double-click **`GHostTHC.exe`**.
 4. In **[ CONFIG ]**, select your model, click **CHECK FIT** (optional) and **MOUNT**, then click **CLOSE** (or **SAVE SETTINGS & CLOSE**) to start chatting.
 
 - **UNLOAD** releases the resident model and frees VRAM while keeping your chat on screen.
@@ -118,13 +114,13 @@ Optional environment variables:
 
 ## Build & Package From Source
 
-### Build `GHoSt-Terminal.exe`
+### Build `GHostTHC.exe`
 
 ```powershell
 python build_terminal.py
 ```
 
-`build_terminal.py` automatically switches to `./.venv` if present and requires CUDA `llama-cpp-python` (`ggml-cuda.dll` + `cublas`) by default (pass `--cpu-only` if you intentionally want a CPU-only build). It outputs `GHoSt-Terminal.exe` and stages external backend DLLs into `backends/`.
+`build_terminal.py` automatically switches to `./.venv` if present and requires CUDA `llama-cpp-python` (`ggml-cuda.dll` + `cublas`) by default (pass `--cpu-only` if you intentionally want a CPU-only build). It outputs `GHostTHC.exe` and stages external backend DLLs into `backends/`.
 
 Run the focused regression tests without loading a model:
 
@@ -138,11 +134,11 @@ python -m unittest discover -s tests -v
 python package_release.py
 ```
 
-This stages files in a temporary directory and writes **`../GHoSt-Terminal-v1.2.0-win64.zip`** containing:
+This stages files in a temporary directory and writes **`../GHostTHC-v1.2.0-win64.zip`** containing:
 
 ```text
-GHoSt-Terminal/
-  GHoSt-Terminal.exe
+GHostTHC/
+  GHostTHC.exe
   README.md
   LICENSE
   THIRD_PARTY_NOTICES.md
@@ -170,17 +166,19 @@ Browser requests from other origins are rejected. The local API is not authentic
 
 ## License
 
-GHoSt Terminal's first-party code is licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE). Third-party components and voice models retain their respective licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+GHostTHC's first-party code is licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE). Third-party components and voice models retain their respective licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ***
 
 ### WILDE MIND PRESS // THE CLOUD IS A CAGE. WE BUILD THE BUNKER.
 
 **Hub & Tools**
-[Wilde Mind Press](https://wildemindpress.com) | [GHoSt Suite](https://ghost.wildemindpress.com) | [GET GHOSTED](https://ghosted.wildemindpress.com)
+[Wilde Mind Press](https://wildemindpress.com) | [GHost Suite](https://ghost.wildemindpress.com) | [GET GHOSTED](https://ghosted.wildemindpress.com)
+
+**GHost Suite Lineup:** `GHostPCP` · `GHostTHC` (`Terminal Hardware Console`) · `GHostLSD` (`Live SEO Discovery`) · `GHostREEL` (`GPU Hosted Rendering Engine for Everything Local`)
 
 **Open Source Repositories**
-[GHostPCP](https://github.com/realkellyspear/GHostPCP) | [GHoSt Terminal](https://github.com/realkellyspear/ghost-terminal) | [Resurrection Portal (GET GHOSTED)](https://github.com/realkellyspear/resurrection-portal)
+[GHostPCP](https://github.com/realkellyspear/GHostPCP) | [GHostTHC](https://github.com/realkellyspear/GHostTHC) | [Resurrection Portal (GET GHOSTED)](https://github.com/realkellyspear/resurrection-portal)
 
 **Dispatches & Socials**
 [Substack](https://substack.com/@wildemindpress) | [Medium](https://medium.com/@realkellyspear) | [X](https://x.com/realkellyspear) | [LinkedIn](https://www.linkedin.com/in/realkellyspear)

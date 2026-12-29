@@ -1,4 +1,4 @@
-﻿# GHoSt Terminal - Local Models (`ghost_models`)
+# GHostTHC - Local Models (`ghost_models`)
 
 Drop your `.gguf` language model files into this directory.
 

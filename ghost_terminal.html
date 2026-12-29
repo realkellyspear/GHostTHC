@@ -6,10 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <link rel="icon" type="image/png" href="/assets/ghost_favicon.png" sizes="16x16">
-    <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
-    <link rel="icon" type="image/x-icon" href="/assets/ghost_icon.ico">
-    <title>GHoSt Terminal</title>
+    <link rel="icon" type="image/png" href="/assets/ghostthc_favicon_16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="/assets/ghostthc_favicon_32.png" sizes="32x32">
+    <link rel="icon" type="image/x-icon" href="/assets/ghostthc_icon.ico">
+    <title>GHostTHC</title>
     <style>
         :root,
         html[data-theme="ghost-cyan"] {
@@ -263,6 +263,32 @@
             color: var(--text);
         }
         .rail-brand span { color: var(--cyan); }
+        .rail-wordmark-img {
+            height: 20px;
+            width: auto;
+            max-width: 126px;
+            object-fit: contain;
+            display: block;
+        }
+        .top-bar-brand {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+        .info-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .info-brand-logo {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 8px;
+        }
         .rail-chevron {
             font-size: 14px;
             color: var(--muted);
@@ -489,7 +515,7 @@
             border-radius: 12px;
             background: var(--empty-bg);
         }
-        .empty-state img { display: block; width: min(220px, 100%); height: auto; margin: 0 auto 12px; }
+        .empty-state img { display: block; width: min(240px, 100%); height: auto; margin: 0 auto 12px; }
         .empty-state p { margin: 0; color: var(--muted); line-height: 1.5; }
         .message {
             max-width: min(82%, 760px);
@@ -1162,12 +1188,12 @@
 
 <nav id="side-rail" class="side-rail expanded" aria-label="Primary Navigation">
     <button id="rail-toggle-btn" class="rail-toggle" type="button" onclick="toggleSideRail()" title="Expand or collapse sidebar menu" aria-expanded="true">
-        <img src="/assets/icons/ghost_toggle.png" class="rail-ghost-img icon-sig" alt="GHoSt Terminal Menu" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
+        <img src="/assets/icons/ghost_toggle.png" class="rail-ghost-img icon-sig" alt="GHostTHC Menu" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
         <svg class="rail-ghost-svg icon-min" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a7 7 0 0 0-7 7v9l2.3-1.6L9.7 19 12 17.4 14.3 19l2.4-1.6L19 19v-9a7 7 0 0 0-7-7Z"/>
             <circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/>
         </svg>
-        <span class="rail-brand">GHoSt <span>Terminal</span></span>
+        <span class="rail-brand"><img src="/assets/ghostthc_wordmark.png" class="rail-wordmark-img" alt="GHostTHC"></span>
         <span id="rail-chevron" class="rail-chevron" aria-hidden="true">&#x2039;</span>
     </button>
     <div class="rail-nav">
@@ -1209,6 +1235,7 @@
         <button id="mobile-menu-button" class="mobile-hamburger" type="button" onclick="openMobileNav()" title="Open menu" aria-label="Open menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
         </button>
+        <img src="/assets/ghostthc_app_header.png" class="top-bar-brand" alt="GHostTHC">
         <span id="model-badge" class="badge" onclick="openSettings()" title="Active local GGUF model — click to open CONFIG">NO MODEL LOADED</span>
         <span id="telemetry-pill" class="telemetry-pill" title="Live prefill, decode speed, context window, and VRAM usage">0.0 tok/s</span>
         <span id="status-indicator">OFFLINE</span>
@@ -1234,8 +1261,8 @@
 <div id="settings-modal" class="modal-backdrop">
     <div class="modal-content">
         <div class="modal-header">
-            <h3>GHoSt Terminal // CONFIG
-                <small>GPU Hosted Static Terminal &mdash; a local, offline GGUF model loader</small>
+            <h3>GHostTHC // CONFIG
+                <small>Terminal Hardware Console &mdash; a local, offline GGUF model loader</small>
             </h3>
             <button class="secondary" onclick="closeSettings()">CLOSE</button>
         </div>
@@ -1450,7 +1477,7 @@
 <div id="app-settings-modal" class="modal-backdrop">
     <div class="modal-content">
         <div class="modal-header">
-            <h3>GHoSt Terminal // SETTINGS
+            <h3>GHostTHC // SETTINGS
                 <small>Themes, sidebar icons, and read-aloud preferences</small>
             </h3>
             <button class="secondary" onclick="closeAppSettingsModal(true)">CLOSE</button>
@@ -1462,7 +1489,7 @@
                 <div class="control-group">
                     <label for="ui-theme-select">Color Theme</label>
                     <select id="ui-theme-select" onchange="previewAppearanceSettings()">
-                        <option value="ghost-cyan">GHoSt Cyan (Default Dark Slate &amp; Cyan)</option>
+                        <option value="ghost-cyan">GHost Cyan (Default Dark Slate &amp; Cyan)</option>
                         <option value="paper-light">Paper Light (Clean White &amp; Charcoal)</option>
                         <option value="phosphor-amber">Phosphor Amber (Deep Black &amp; Retro Amber)</option>
                         <option value="blood-moon">Blood Moon (Charcoal &amp; Deep Crimson)</option>
@@ -1472,7 +1499,7 @@
                 <div class="control-group">
                     <label for="ui-icon-style-select">Sidebar Icon Pack</label>
                     <select id="ui-icon-style-select" onchange="previewAppearanceSettings()">
-                        <option value="auto">Auto (Custom on GHoSt Cyan, Minimal Line Icons elsewhere)</option>
+                        <option value="auto">Auto (Custom on GHost Cyan, Minimal Line Icons elsewhere)</option>
                         <option value="custom">Custom Folder Icons (assets/icons/)</option>
                         <option value="minimal">Minimal Monochrome Line Icons</option>
                     </select>
@@ -1554,7 +1581,7 @@
 <div id="info-modal" class="modal-backdrop">
     <div class="modal-content">
         <div class="modal-header">
-            <h3>GHoSt Terminal // SYSTEM INFO &amp; LOCAL PATHS</h3>
+            <h3>GHostTHC // SYSTEM INFO &amp; LOCAL PATHS</h3>
             <button class="secondary" onclick="closeInfoModal()">CLOSE</button>
         </div>
 
@@ -1567,8 +1594,12 @@
 
         <div class="section-card">
             <strong class="section-title">Wilde Mind Press &amp; Official Links</strong>
-            <div style="font-size: 12.5px; color: var(--text); line-height: 1.5;">
-                Created and published by <strong>Wilde Mind Press</strong> &mdash; independent local-first AI tools.
+            <div class="info-brand-row">
+                <img src="/assets/ghostthc_stacked_preview.png" class="info-brand-logo" alt="GHostTHC — Terminal Hardware Console">
+                <div style="font-size: 12.5px; color: var(--text); line-height: 1.55;">
+                    Created and published by <strong>Wilde Mind Press</strong> &mdash; independent local-first AI tools.<br>
+                    <span style="color: var(--muted);">GHost Suite: <code>GHostPCP</code> &middot; <code>GHostTHC</code> (Terminal Hardware Console) &middot; <code>GHostLSD</code> (Live SEO Discovery) &middot; <code>GHostREEL</code> (GPU Hosted Rendering Engine for Everything Local)</span>
+                </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px;">
                 <div class="path-row">
@@ -1578,14 +1609,14 @@
                 </div>
                 <div class="path-row">
                     <strong>GitHub Repository</strong>
-                    <code><a href="https://github.com/realkellyspear/ghost-terminal" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: none;">https://github.com/realkellyspear/ghost-terminal</a></code>
-                    <button type="button" class="secondary" style="padding: 4px 9px; font-size: 11px;" onclick="copyInfoPath('GitHub Repository', 'https://github.com/realkellyspear/ghost-terminal')">COPY</button>
+                    <code><a href="https://github.com/realkellyspear/GHostTHC" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: none;">https://github.com/realkellyspear/GHostTHC</a></code>
+                    <button type="button" class="secondary" style="padding: 4px 9px; font-size: 11px;" onclick="copyInfoPath('GitHub Repository', 'https://github.com/realkellyspear/GHostTHC')">COPY</button>
                 </div>
             </div>
         </div>
 
         <div class="fit-report" style="font-size: 12px;">
-            <strong>Privacy &amp; License:</strong> GHoSt Terminal binds strictly to loopback (<code>127.0.0.1</code>) with zero telemetry. Application code is licensed under <strong>GNU GPL v3.0 or later</strong>.
+            <strong>Privacy &amp; License:</strong> GHostTHC binds strictly to loopback (<code>127.0.0.1</code>) with zero telemetry. Application code is licensed under <strong>GNU GPL v3.0 or later</strong>.
         </div>
         <div id="info-modal-message" class="status-line" role="status"></div>
     </div>
@@ -3090,8 +3121,8 @@
             const empty = document.createElement("div");
             empty.className = "empty-state";
             empty.innerHTML = `
-                <img src="/assets/ghost_logo_portrait.png" alt="GHoSt Terminal">
-                <p>GPU Hosted Static Terminal.<br>Open <b>CONFIG</b> in the sidebar, pick a GGUF model, and hit <b>MOUNT</b> to start chatting &mdash; fully local, fully offline.</p>
+                <img src="/assets/ghostthc_stacked_preview.png" alt="GHostTHC — Terminal Hardware Console">
+                <p>Terminal Hardware Console.<br>Open <b>CONFIG</b> in the sidebar, pick a GGUF model, and hit <b>MOUNT</b> to start chatting &mdash; fully local, fully offline.</p>
             `;
             container.appendChild(empty);
             return;
@@ -3831,7 +3862,7 @@
         try {
             const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
             const lines = [
-                `# GHoSt Terminal Transcript (${stamp})`,
+                `# GHostTHC Transcript (${stamp})`,
                 currentModel ? `Model: ${currentModel}` : "Model: none",
                 "",
             ];
@@ -3847,7 +3878,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = `ghost-terminal-chat-${stamp}.md`;
+            link.download = `ghostthc-chat-${stamp}.md`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -3918,7 +3949,7 @@
             updateWebProviderFields();
             updateWebToggleButton();
         }
-        if (el("app-settings-message")) el("app-settings-message").innerText = "Changes save locally beside GHoSt Terminal.";
+        if (el("app-settings-message")) el("app-settings-message").innerText = "Changes save locally beside GHostTHC.";
         fetchVoices();
         fetchInputDevices();
         el("app-settings-modal").style.display = "flex";
@@ -3977,7 +4008,7 @@
                 : "No model mounted";
             if (gridEl) {
                 gridEl.innerHTML = [
-                    `<div><strong>Version:</strong> GHoSt Terminal v${escapeHtml(info.version)} &middot; <strong>Build:</strong> ${info.is_frozen ? "Standalone Executable" : "Python Source"}</div>`,
+                    `<div><strong>Version:</strong> GHostTHC v${escapeHtml(info.version)} &middot; <strong>Build:</strong> ${info.is_frozen ? "Standalone Executable" : "Python Source"}</div>`,
                     `<div><strong>Inference Engine:</strong> ${escapeHtml(engineSummary)}</div>`,
                     `<div><strong>System:</strong> ${escapeHtml(info.platform)} &middot; Python ${escapeHtml(info.python_version)} &middot; <strong>Offline STT:</strong> ${info.stt_ready ? "Whisper-Base.en Ready (0 GB VRAM)" : "Missing stt_model"}</div>`,
                     `<div><strong>Compute Backend:</strong> ${escapeHtml(info.backend)} &middot; CPU Threads: ${escapeHtml(info.physical_cores)}</div>`,

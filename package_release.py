@@ -39,11 +39,11 @@ def stage_clean_release(stage_dir: Path) -> None:
         raise FileExistsError(f"Refusing to overwrite a non-empty or linked staging path: {stage_dir}")
     stage_dir.mkdir(parents=True, exist_ok=True)
 
-    exe_path = ROOT / "GHoSt-Terminal.exe"
+    exe_path = ROOT / "GHostTHC.exe"
     if not exe_path.is_file():
         raise FileNotFoundError(f"Missing {exe_path}. Run `python build_terminal.py` first.")
 
-    link_or_copy(exe_path, stage_dir / "GHoSt-Terminal.exe")
+    link_or_copy(exe_path, stage_dir / "GHostTHC.exe")
     for doc in ("README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"):
         doc_path = ROOT / doc
         if doc_path.is_file():
@@ -114,14 +114,14 @@ def build_release_zip(stage_dir: Path, zip_path: Path) -> None:
                     continue
                 if file_path.name.endswith(".onnx.json") or file_path.name.startswith("ghost_terminal_settings"):
                     continue
-                zf.write(file_path, str(Path("GHoSt-Terminal") / rel))
+                zf.write(file_path, str(Path("GHostTHC") / rel))
         os.replace(temporary_zip, zip_path)
     finally:
         temporary_zip.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
-    release_zip = ROOT.parent / f"GHoSt-Terminal-v{VERSION}-win64.zip"
+    release_zip = ROOT.parent / f"GHostTHC-v{VERSION}-win64.zip"
     with tempfile.TemporaryDirectory(prefix="ghost-release-stage-", dir=ROOT.parent) as stage_dir:
         stage = Path(stage_dir)
         print(f"Staging clean release folder at: {stage}")

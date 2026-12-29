@@ -153,7 +153,7 @@ class RegressionTests(unittest.TestCase):
         piper = types.ModuleType("piper")
         piper.PiperVoice = types.SimpleNamespace(load=mock.Mock(side_effect=RuntimeError("failure")))
         with tempfile.TemporaryDirectory() as directory:
-            output_dir = Path(directory) / "GHoSt-Terminal"
+            output_dir = Path(directory) / "GHostTHC"
             output_dir.mkdir()
             (output_dir / "current_speech.wav").write_bytes(b"old audio")
             with mock.patch.dict(sys.modules, {"piper": piper}), \
@@ -194,9 +194,9 @@ class RegressionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "assets").mkdir()
-            (root / "assets" / "ghost_icon.ico").touch()
+            (root / "assets" / "ghostthc_icon.ico").touch()
             (root / "ghost_terminal.html").touch()
-            executable = root / "GHoSt-Terminal.exe"
+            executable = root / "GHostTHC.exe"
             executable.write_bytes(b"working executable")
             with mock.patch.object(build_terminal, "HERE", root), \
                  mock.patch.object(build_terminal, "_copy_external_backends", return_value=["cpu"]), \
@@ -414,7 +414,7 @@ class RegressionTests(unittest.TestCase):
     def test_ui_has_sidebar_five_themes_telemetry_and_no_pcp_features(self):
         html = (Path(__file__).resolve().parents[1] / "ghost_terminal.html").read_text(encoding="utf-8")
 
-        # Original GHoSt Cyan palette preserved
+        # Original GHost Cyan palette preserved
         for token in ("--bg: #060c12;", "--cyan: #22e8f2;", "--aqua: #14f0c4;", "--panel: #0d1822;"):
             self.assertIn(token, html)
 
@@ -434,6 +434,10 @@ class RegressionTests(unittest.TestCase):
             "/assets/icons/nav_config.png",
             "/assets/icons/nav_settings.png",
             "/assets/icons/nav_info.png",
+            "/assets/ghostthc_app_header.png",
+            "/assets/ghostthc_wordmark.png",
+            "/assets/ghostthc_stacked_preview.png",
+            "/assets/ghostthc_icon.ico",
             'html[data-theme="ghost-cyan"]',
             'html[data-theme="paper-light"]',
             'html[data-theme="phosphor-amber"]',
@@ -637,7 +641,7 @@ class RegressionTests(unittest.TestCase):
             "_condense_document_for_chat",
             extra={"json": json, "html_to_clean_text": terminal_web.html_to_clean_text},
         )
-        self.assertEqual(ns["_extract_document_text"]("notes.txt", b"Hello GHoSt"), "Hello GHoSt")
+        self.assertEqual(ns["_extract_document_text"]("notes.txt", b"Hello GHost"), "Hello GHost")
         self.assertIn('"alpha": 1', ns["_extract_document_text"]("cfg.json", b'{"alpha": 1}'))
         self.assertIn("Body prose", ns["_extract_document_text"]("page.html", b"<html><title>T</title><body><p>Body prose</p></body></html>"))
         with self.assertRaises(ValueError):
@@ -676,8 +680,8 @@ class RegressionTests(unittest.TestCase):
             (root / "backends" / "cuda").mkdir(parents=True)
             (root / "ghost_models").mkdir(parents=True)
             (root / "piper_models").mkdir(parents=True)
-            (root / "GHoSt-Terminal.exe").write_bytes(b"exe")
-            (root / "assets" / "ghost_icon.ico").write_bytes(b"ico")
+            (root / "GHostTHC.exe").write_bytes(b"exe")
+            (root / "assets" / "ghostthc_icon.ico").write_bytes(b"ico")
             (root / "assets" / "icons" / "ghost_toggle.png").write_bytes(b"png")
             (root / "backends" / "cuda" / "ggml-cuda.dll").write_bytes(b"dll")
             (root / "ghost_models" / "README.md").write_text("models", encoding="utf-8")
@@ -705,7 +709,7 @@ class RegressionTests(unittest.TestCase):
         self.assertTrue(handler.enable_thinking)
 
         src = (Path(__file__).resolve().parents[1] / "ghost_terminal.py").read_text(encoding="utf-8")
-        self.assertIn("class _GHoStMTMDChatHandler(MTMDChatHandler):", src)
+        self.assertIn("class _GHostMTMDChatHandler(MTMDChatHandler):", src)
         self.assertIn("enable_thinking=False", src)
 
     def test_preflight_supports_gemma4_per_layer_kv_lists_and_swa(self):
@@ -1196,7 +1200,7 @@ class RegressionTests(unittest.TestCase):
             (root / "ghost_models").mkdir(parents=True)
             (root / "piper_models").mkdir(parents=True)
             (root / "stt_model").mkdir(parents=True)
-            (root / "GHoSt-Terminal.exe").write_bytes(b"exe")
+            (root / "GHostTHC.exe").write_bytes(b"exe")
             (root / "model_registry.py").write_text("# registry\n", encoding="utf-8")
             (root / "backends" / "cuda" / "ggml-cuda.dll").write_bytes(b"dll")
             (root / "ghost_models" / "README.md").write_text("models\n", encoding="utf-8")
@@ -1210,9 +1214,9 @@ class RegressionTests(unittest.TestCase):
 
             with zipfile.ZipFile(release_zip, "r") as zf:
                 names = set(zf.namelist())
-            self.assertIn("GHoSt-Terminal/stt_model/encoder_model_int8.onnx", names)
-            self.assertIn("GHoSt-Terminal/source/model_registry.py", names)
-            self.assertNotIn("GHoSt-Terminal/piper_models/silas.onnx", names)
+            self.assertIn("GHostTHC/stt_model/encoder_model_int8.onnx", names)
+            self.assertIn("GHostTHC/source/model_registry.py", names)
+            self.assertNotIn("GHostTHC/piper_models/silas.onnx", names)
 
     def test_ui_exposes_upgraded_loader_controls_and_stays_stateless(self):
         html = (Path(__file__).resolve().parents[1] / "ghost_terminal.html").read_text(encoding="utf-8")
@@ -1272,9 +1276,9 @@ class RegressionTests(unittest.TestCase):
         for row_idx in range(1, 11):
             self.assertEqual(len(ansi_strip.sub("", lines[row_idx])), 93, f"Art row {row_idx} width mismatch")
         self.assertEqual(len(ansi_strip.sub("", lines[14])), 93)
-        self.assertIn("GHoSt", ansi_banner)
-        self.assertIn("Terminal", ansi_banner)
-        self.assertIn("GPU HOSTED STATIC TERMINAL", ansi_banner)
+        self.assertIn("GHost", ansi_banner)
+        self.assertIn("THC", ansi_banner)
+        self.assertIn("TERMINAL HARDWARE CONSOLE", ansi_banner)
         self.assertIn("Local. Offline. Yours.", ansi_banner)
         self.assertIn("38;2;34;232;242", ansi_banner)
         self.assertIn("38;2;0;148;186", ansi_banner)

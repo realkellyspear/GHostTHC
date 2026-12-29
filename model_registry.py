@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Kelly Spear
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Shared multi-folder GGUF model registry and recursive scanner for the GHoSt suite."""
+"""Shared multi-folder GGUF model registry and recursive scanner for the GHost suite."""
 from __future__ import annotations
 
 import os
@@ -460,7 +460,7 @@ def scan_gguf_inventory(
             "external": m["external"],
             "object": "model",
             "created": m["created"],
-            "owned_by": "GHoSt-Terminal-Local",
+            "owned_by": "GHostTHC-Local",
             "part_count": m["part_count"],
             "size_gb": round(sz / _GIB, 2),
             "file_size_bytes": sz,

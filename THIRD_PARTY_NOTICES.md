@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-GHoSt Terminal is licensed under **GPL-3.0-or-later** (see `LICENSE`). It uses the following third-party components, each under its own license.
+GHostTHC is licensed under **GPL-3.0-or-later** (see `LICENSE`). It uses the following third-party components, each under its own license.
 
 ## Piper TTS & eSpeak NG (`piper-tts` 1.8.0)
 - Project: https://github.com/OHF-Voice/piper1-gpl and https://github.com/espeak-ng/espeak-ng

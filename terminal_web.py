@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Kelly Spear
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""GHoSt Terminal — Opt-In Web Search & SSRF-Safe URL Reader.
+"""GHostTHC — Opt-In Web Search & SSRF-Safe URL Reader.
 
-Disabled by default so GHoSt Terminal stays strictly offline unless the user
+Disabled by default so GHostTHC stays strictly offline unless the user
 explicitly enables web access.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import requests
 
-USER_AGENT = "GHoSt-Terminal/1.0 (+https://github.com/realkellyspear/ghost-terminal)"
+USER_AGENT = "GHostTHC/1.2 (+https://github.com/realkellyspear/GHostTHC)"
 MAX_FETCH_BYTES = 512 * 1024
 MAX_REDIRECTS = 4
 

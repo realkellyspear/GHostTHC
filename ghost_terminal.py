@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
 =======================================================================
- GHoSt Terminal â€” GPU Hosted Static Terminal
+ GHostTHC — Terminal Hardware Console
  A streamlined, fully-offline GGUF model loader and chat window.
 =======================================================================
   - Hardware target : Local GPU (CUDA / Vulkan) with safe CPU fallback
@@ -181,7 +181,7 @@ def _configure_runtime_backend() -> tuple[str, Path]:
     if IS_FROZEN:
         runtime_lib = RESOURCE_DIR / "llama_cpp" / "lib"
     else:
-        runtime_lib = Path(tempfile.gettempdir()) / "GHoSt-Terminal" / "backends" / selected
+        runtime_lib = Path(tempfile.gettempdir()) / "GHostTHC" / "backends" / selected
     runtime_lib.mkdir(parents=True, exist_ok=True)
     for existing in runtime_lib.glob("*.dll"):
         existing.unlink()
@@ -225,7 +225,7 @@ except Exception:
     MTMDChatHandler = None
 
 if MTMDChatHandler is not None:
-    class _GHoStMTMDChatHandler(MTMDChatHandler):  # type: ignore[misc]
+    class _GHostMTMDChatHandler(MTMDChatHandler):  # type: ignore[misc]
         """MTMDChatHandler subclass that forwards Jinja enable_thinking toggles."""
 
         def __init__(self, *args, enable_thinking: Optional[bool] = False, **kwargs):
@@ -237,7 +237,7 @@ if MTMDChatHandler is not None:
                 kwargs.setdefault("enable_thinking", self.enable_thinking)
             return super().__call__(*args, **kwargs)
 else:
-    _GHoStMTMDChatHandler = None  # type: ignore[assignment]
+    _GHostMTMDChatHandler = None  # type: ignore[assignment]
 
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -277,7 +277,7 @@ def _reserve_server_socket(host: str, preferred: int = 5555) -> tuple[int, socke
         except OSError as exc:
             listener.close()
             last_error = exc
-    raise OSError(f"Could not bind GHoSt Terminal to {host}: {last_error}") from last_error
+    raise OSError(f"Could not bind GHostTHC to {host}: {last_error}") from last_error
 
 
 HOST              = "127.0.0.1"
@@ -351,7 +351,7 @@ DEFAULT_SETTINGS = {
 }
 
 # =====================================================================
-# LOGGING — [GHoSt-Engine] prefix, no external handlers
+# LOGGING — [GHostTHC] prefix, no external handlers
 # =====================================================================
 
 log_handlers = [logging.FileHandler(LOG_PATH, encoding="utf-8")]
@@ -360,14 +360,14 @@ if sys.stdout is not None:
 
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [GHoSt-Terminal] %(levelname)s :: %(message)s",
+    format="%(asctime)s [GHostTHC] %(levelname)s :: %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
     handlers=log_handlers,
 )
 log = logging.getLogger("ghost")
 
 # =====================================================================
-# GHoSt TERMINAL ASCII BANNER
+# GHostTHC ASCII BANNER
 # =====================================================================
 
 GHOST_BANNER = r"""
@@ -377,7 +377,7 @@ GHOST_BANNER = r"""
  | |_| |  _  | (_) |___) | |_ 
   \____|_| |_|\___/|____/ \__|
 
-     GHoSt Terminal // GPU HOSTED STATIC TERMINAL
+     GHostTHC // TERMINAL HARDWARE CONSOLE
      Local. Offline. Yours.
 =========================================================
 """
@@ -395,7 +395,7 @@ GHOST_ANSI_BANNER = "\n".join([
     "\033[0;38;2;0;148;186;48;2;0;0;0m  \033[0;38;2;85;85;85;48;2;0;0;0m▀▄▄\033[0;38;2;0;148;186;48;2;0;0;0m       \033[0;38;2;85;85;85;48;2;0;148;186m▓\033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;85;85;85;48;2;0;0;0m█\033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;85;85;85;48;2;0;0;0m█\033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;85;85;85;48;2;0;0;0m█\033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;0;148;186;48;2;0;0;0m  \033[0;38;2;85;85;85;48;2;0;0;0m▀▄▄\033[0;38;2;0;148;186;48;2;0;0;0m    \033[0;38;2;85;85;85;48;2;0;0;0m▄▄▀\033[0;38;2;0;148;186;48;2;0;0;0m  \033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;85;85;85;48;2;0;148;186m▓\033[0;38;2;0;148;186;48;2;0;0;0m      \033[0;38;2;85;85;85;48;2;0;0;0m▄▄▀\033[0;38;2;0;148;186;48;2;0;0;0m  \033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;0;148;186;48;2;0;0;0m   \033[0;38;2;85;85;85;48;2;0;0;0m█\033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;85;85;85;48;2;0;0;0m█\033[0;38;2;0;148;186;48;2;0;0;0m   \033[48;2;0;0;0m  \033[38;2;1;50;71;48;2;0;0;0m▀\033[38;2;99;191;203;48;2;0;49;66m▀\033[38;2;141;247;253;48;2;30;118;138m▀\033[38;2;98;225;253;48;2;61;149;164m▀\033[38;2;122;234;255;48;2;53;129;146m▀\033[38;2;130;230;250;48;2;28;90;112m▀\033[38;2;125;232;254;48;2;81;168;181m▀\033[38;2;99;212;253;48;2;119;237;253m▀\033[38;2;124;219;254;48;2;82;209;254m▀\033[38;2;135;223;254;48;2;91;213;254m▀\033[38;2;118;216;252;48;2;116;229;252m▀\033[38;2;119;223;253;48;2;129;216;226m▀\033[38;2;128;235;254;48;2;39;111;131m▀\033[38;2;119;235;254;48;2;43;132;150m▀\033[38;2;84;209;249;48;2;125;248;253m▀\033[38;2;120;233;251;48;2;107;222;233m▀\033[38;2;69;155;170;48;2;6;63;83m▀\033[38;2;0;12;21;48;2;0;0;0m▀    \033[0m",
     "\033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;85;85;85;48;2;0;0;0m▀▀▀▀▀▀▀▀\033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;85;85;85;48;2;0;0;0m▀▀▀▀▀\033[0;38;2;0;148;186;48;2;0;0;0m \033[0;38;2;85;85;85;48;2;0;0;0m▀▀▀▀▀▀▀\033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;85;85;85;48;2;0;0;0m▀▀▀▀\033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;85;85;85;48;2;0;0;0m▀▀▀▀▀▀▀\033[0;38;2;0;148;186;48;2;0;0;0m     \033[0;38;2;170;170;170;48;2;0;0;0m \033[0;38;2;0;148;186;48;2;0;0;0m   \033[0;38;2;85;85;85;48;2;0;0;0m▀▀▀▀▀▀▀\033[0;38;2;0;148;186;48;2;0;0;0m   \033[48;2;0;0;0m  \033[48;2;0;0;0m   \033[38;2;0;9;16;48;2;0;0;0m▀\033[38;2;0;6;10;48;2;0;0;0m▀ \033[38;2;0;47;68;48;2;0;0;0m▀\033[38;2;86;193;207;48;2;0;49;68m▀\033[38;2;108;233;249;48;2;27;98;117m▀\033[38;2;111;224;239;48;2;17;77;95m▀\033[38;2;86;171;184;48;2;0;23;37m▀\033[38;2;5;62;83;48;2;0;0;0m▀\033[38;2;0;5;8;48;2;0;0;0m▀\033[38;2;0;26;39;48;2;0;0;0m▀\033[38;2;45;135;153;48;2;0;8;13m▀\033[38;2;21;93;113;48;2;0;0;0m▀\033[38;2;0;10;16;48;2;0;0;0m▀     \033[0m",
     "",
-    "\033[38;2;34;232;242m    GHoSt \033[38;2;88;178;255mTerminal\033[38;2;170;170;170m // GPU HOSTED STATIC TERMINAL\033[0m",
+    "\033[38;2;34;232;242m    GHost\033[38;2;255;255;255mTHC\033[38;2;170;170;170m // TERMINAL HARDWARE CONSOLE\033[0m",
     "\033[38;2;143;176;188m    Local. Offline. Yours.\033[0m",
     "\033[38;2;0;148;186m=============================================================================================\033[0m",
     "",
@@ -706,7 +706,7 @@ def read_aloud(text: str, voice_name: str = "silas", play_locally: bool = True) 
     if not cleaned_text:
         raise ValueError("No speakable text in message.")
 
-    output_dir = Path(tempfile.gettempdir()) / "GHoSt-Terminal"
+    output_dir = Path(tempfile.gettempdir()) / "GHostTHC"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     with _PIPER_LOCK:
@@ -1519,7 +1519,7 @@ def scan_models() -> List[Dict[str, Any]]:
             "path": str(f),
             "object": "model",
             "created": int(f.stat().st_mtime) if f.exists() else 0,
-            "owned_by": "GHoSt-Terminal-Local",
+            "owned_by": "GHostTHC-Local",
             "part_count": 1,
             "size_gb": round(file_size_bytes / (1024 ** 3), 2),
             "file_size_bytes": file_size_bytes,
@@ -2519,7 +2519,7 @@ def load_model(
                 chat_handler = None
                 effective_chat_format = None if chat_format == "auto" else chat_format
                 if paired_mmproj:
-                    if _GHoStMTMDChatHandler is None:
+                    if _GHostMTMDChatHandler is None:
                         msg = f"Vision projector '{paired_mmproj}' found, but MTMDChatHandler is unavailable in llama-cpp-python."
                         log.warning(msg)
                         preflight.setdefault("warnings", []).append(msg)
@@ -2531,7 +2531,7 @@ def load_model(
                         if mm_gpu not in cached_handlers:
                             clip_path = _resolve_mmproj_path(paired_mmproj) or (MODEL_DIR / paired_mmproj)
                             try:
-                                cached_handlers[mm_gpu] = _GHoStMTMDChatHandler(
+                                cached_handlers[mm_gpu] = _GHostMTMDChatHandler(
                                     clip_model_path=str(clip_path),
                                     use_gpu=mm_gpu,
                                     verbose=False,
@@ -2541,7 +2541,7 @@ def load_model(
                                 if mm_gpu:
                                     log.warning(f"Vision mmproj GPU init failed ({mm_exc}); falling back to CPU mmproj.")
                                     try:
-                                        cached_handlers[mm_gpu] = _GHoStMTMDChatHandler(
+                                        cached_handlers[mm_gpu] = _GHostMTMDChatHandler(
                                             clip_model_path=str(clip_path),
                                             use_gpu=False,
                                             verbose=False,
@@ -2774,7 +2774,7 @@ def _search_hf_gguf_repos(query: str, limit: int = 12) -> Dict[str, Any]:
                 "direction": -1,
                 "limit": capped_limit,
             },
-            headers={"User-Agent": "GHoSt-Terminal/1.2"},
+            headers={"User-Agent": "GHostTHC/1.2"},
             timeout=12,
         )
         resp.raise_for_status()
@@ -2874,7 +2874,7 @@ def _list_hf_repo_ggufs(repo_id: str) -> Dict[str, Any]:
         try:
             resp = requests.get(
                 f"https://huggingface.co/api/models/{clean_repo}?blobs=true",
-                headers={"User-Agent": "GHoSt-Terminal/1.2"},
+                headers={"User-Agent": "GHostTHC/1.2"},
                 timeout=12,
             )
             resp.raise_for_status()
@@ -3019,7 +3019,7 @@ def _stream_hf_file(
     url = f"https://huggingface.co/{repo_id}/resolve/main/{encoded_file}"
 
     existing = part_path.stat().st_size if part_path.is_file() else 0
-    headers: Dict[str, str] = {"User-Agent": "GHoSt-Terminal/1.2"}
+    headers: Dict[str, str] = {"User-Agent": "GHostTHC/1.2"}
     if existing > 0:
         headers["Range"] = f"bytes={existing}-"
 
@@ -3314,7 +3314,7 @@ def save_settings(settings: LoaderSettings) -> dict:
     return data
 
 
-app = FastAPI(title="GHoSt Terminal", version="1.2.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="GHostTHC", version="1.2.0", docs_url=None, redoc_url=None)
 
 
 @app.get("/")
@@ -3684,7 +3684,7 @@ def reset_endpoint():
 def status():
     web_on = bool(load_settings().get("web_enabled", False))
     return {
-        "engine": "GHoSt-Terminal",
+        "engine": "GHostTHC",
         "backend": BACKEND_NAME,
         "resident_model": STATE.loaded_model,
         "mmproj_model": STATE.loaded_mmproj,
@@ -3716,7 +3716,7 @@ def system_info():
     dirs = get_all_model_dirs(MODEL_DIR, registry_path=SUITE_PATHS_FILE) if callable(get_all_model_dirs) else [{"path": str(MODEL_DIR), "exists": MODEL_DIR.is_dir(), "builtin": True, "source": "local"}]
     return {
         "version": app.version,
-        "engine": "GHoSt-Terminal",
+        "engine": "GHostTHC",
         "is_frozen": IS_FROZEN,
         "python_version": sys.version.split()[0],
         "platform": sys.platform,
@@ -5071,7 +5071,7 @@ def startup_banner():
             print(_select_startup_banner())
         except UnicodeEncodeError:
             pass
-    log.info("GHoSt Terminal boot sequence initiated.")
+    log.info("GHostTHC boot sequence initiated.")
     log.info(f"Model directory : {MODEL_DIR.resolve()}")
     log.info(f"Settings file   : {SETTINGS_PATH.resolve()}")
     log.info(f"Selected backend: {BACKEND_NAME} ({RUNTIME_LLAMA_LIB_DIR})")
@@ -5083,7 +5083,7 @@ def startup_banner():
         log.info(f"  -> {m['id']} ({m['size_gb']} GB)")
     if not detected:
         log.warning("No GGUF files found. Drop .gguf files into ./ghost_models and reload.")
-    log.info("GHoSt Terminal online. Awaiting lifecycle commands.")
+    log.info("GHostTHC online. Awaiting lifecycle commands.")
 
 
 @app.on_event("startup")
@@ -5099,11 +5099,11 @@ def on_shutdown():
     except Exception:
         pass
     unload_current_model()
-    log.info("GHoSt Terminal terminated cleanly.")
+    log.info("GHostTHC terminated cleanly.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="GHoSt Terminal - GPU Hosted Static Terminal")
+    parser = argparse.ArgumentParser(description="GHostTHC - Terminal Hardware Console")
     parser.add_argument("--api-only", action="store_true", help="Run the API without a desktop window")
     args = parser.parse_args()
 
@@ -5141,11 +5141,11 @@ if __name__ == "__main__":
             if not server.started:
                 server.should_exit = True
                 server_thread.join(timeout=5)
-                raise RuntimeError(f"GHoSt Terminal API did not start on {HOST}:{PORT}.")
+                raise RuntimeError(f"GHostTHC API did not start on {HOST}:{PORT}.")
 
             try:
                 webview.create_window(
-                    "GHoSt Terminal",
+                    "GHostTHC",
                     f"http://{HOST}:{PORT}/",
                     width=1440,
                     height=960,
@@ -5158,11 +5158,11 @@ if __name__ == "__main__":
                 server.should_exit = True
                 server_thread.join(timeout=10)
     except Exception as exc:
-        log.exception("GHoSt Terminal failed to start")
-        message = f"GHoSt Terminal could not start.\n\n{exc}\n\nDetails: {LOG_PATH}"
+        log.exception("GHostTHC failed to start")
+        message = f"GHostTHC could not start.\n\n{exc}\n\nDetails: {LOG_PATH}"
         if os.name == "nt":
             import ctypes
-            ctypes.windll.user32.MessageBoxW(None, message, "GHoSt Terminal startup error", 0x10)
+            ctypes.windll.user32.MessageBoxW(None, message, "GHostTHC startup error", 0x10)
         else:
             print(message, file=sys.stderr)
         raise
